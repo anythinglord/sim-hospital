@@ -24,6 +24,12 @@ def test_fractional_carry_survives_many_small_frames() -> None:
     assert [accumulator.advance(0.125, Speed.X2) for _ in range(2)] == [0, 1]
 
 
+def test_a_single_tick_fires_once_then_waits_for_more_fractional_time() -> None:
+    accumulator = TickAccumulator()
+
+    assert [accumulator.advance(0.3, Speed.X1) for _ in range(3)] == [0, 1, 0]
+
+
 @pytest.mark.parametrize(("speed", "expected"), [(Speed.X1, 1), (Speed.X2, 2), (Speed.X4, 4)])
 def test_speed_scales_ticks_linearly(speed: Speed, expected: int) -> None:
     accumulator = TickAccumulator(max_frame_seconds=1.0)
@@ -51,6 +57,16 @@ def test_surplus_beyond_the_frame_cap_is_dropped_not_banked() -> None:
 
     assert accumulator.advance(0.25, Speed.X1) == MAX_TICKS_PER_FRAME
     assert accumulator.advance(0.0005, Speed.X1) == 1
+
+
+def test_frame_cap_drops_a_fractional_pre_carry_too() -> None:
+    accumulator = TickAccumulator(tps=2000.0)
+
+    assert [
+        accumulator.advance(0.000375, Speed.X1),
+        accumulator.advance(0.13, Speed.X1),
+        accumulator.advance(0.000375, Speed.X1),
+    ] == [0, MAX_TICKS_PER_FRAME, 0]
 
 
 def test_pause_then_resume_restores_the_previous_speed() -> None:
