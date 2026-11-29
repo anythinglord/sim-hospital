@@ -4,6 +4,8 @@ A simple hospital simulation built with pygame.
 
 - press 'a' to admit a patient
 - press 'd' to discharge a patient
+- press 'p' to pause or resume
+- press '1', '2' or '4' to change the simulation speed
 
 ## Requirements
 
@@ -23,7 +25,13 @@ uv sync
 
 ```bash
 uv run python main.py
+# or, equivalently:
+uv run python -m sim_hospital
 ```
+
+`main.py` is a thin shim over the package entry point. The view runs a
+fixed-step loop: pygame owns real time, the domain only receives whole
+simulated ticks, so pausing and speed changes never desync the simulation.
 
 ### Headless run
 
