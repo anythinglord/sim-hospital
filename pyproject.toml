@@ -24,8 +24,5 @@ extend-select = ["TID251"]
 "pygame".msg = "pygame belongs in sim_hospital/adapters only"
 
 [tool.ruff.lint.per-file-ignores]
-# Transitional: the legacy entry point still imports pygame until S3 swaps it
-# for the sim_hospital shim.
-"main.py" = ["TID251"]
 "sim_hospital/adapters/**" = ["TID251"]
 "tests/**" = ["TID251"]
