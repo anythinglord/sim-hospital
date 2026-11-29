@@ -25,6 +25,19 @@ uv sync
 uv run python main.py
 ```
 
+### Headless run
+
+Advance the simulation without opening a window and print a deterministic
+report (no pygame loaded):
+
+```bash
+uv run python -m sim_hospital --headless --ticks 480 --seed 1 --admit 3
+```
+
+`--ticks` is the number of simulated minutes (1 tick = 1 minute), `--seed`
+fixes the random stream, and `--admit` pre-admits that many patients. The
+report prints one `key: value` line per field.
+
 Use `uv run`: it executes the game with the project virtualenv. A bare
 `python main.py` may pick up a different system interpreter (uv does not
 activate `.venv` automatically). If you prefer an activated shell:

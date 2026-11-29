@@ -17,8 +17,10 @@ _GUARD = textwrap.dedent(
     sys.modules["pygame"] = None
 
     package = importlib.import_module({module!r})
-    for found in pkgutil.walk_packages(package.__path__, package.__name__ + "."):
-        importlib.import_module(found.name)
+    path = getattr(package, "__path__", None)
+    if path is not None:
+        for found in pkgutil.walk_packages(path, package.__name__ + "."):
+            importlib.import_module(found.name)
     """
 )
 
@@ -42,6 +44,18 @@ def _write_package(root: Path, name: str, inner_source: str) -> None:
 
 def test_domain_imports_cleanly_with_pygame_blocked() -> None:
     result = _run_guard("sim_hospital.domain", ROOT)
+
+    assert result.returncode == 0, result.stderr
+
+
+def test_headless_imports_cleanly_with_pygame_blocked() -> None:
+    result = _run_guard("sim_hospital.headless", ROOT)
+
+    assert result.returncode == 0, result.stderr
+
+
+def test_entrypoint_imports_cleanly_with_pygame_blocked() -> None:
+    result = _run_guard("sim_hospital.__main__", ROOT)
 
     assert result.returncode == 0, result.stderr
 
