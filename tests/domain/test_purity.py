@@ -60,6 +60,18 @@ def test_entrypoint_imports_cleanly_with_pygame_blocked() -> None:
     assert result.returncode == 0, result.stderr
 
 
+def test_pacing_imports_cleanly_with_pygame_blocked() -> None:
+    result = _run_guard("sim_hospital.pacing", ROOT)
+
+    assert result.returncode == 0, result.stderr
+
+
+def test_layout_imports_cleanly_with_pygame_blocked() -> None:
+    result = _run_guard("sim_hospital.adapters.pygame_view.layout", ROOT)
+
+    assert result.returncode == 0, result.stderr
+
+
 def test_guard_rejects_a_transitive_pygame_import(tmp_path: Path) -> None:
     _write_package(tmp_path, "leaky_domain", "import pygame\n")
 
