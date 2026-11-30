@@ -4,6 +4,8 @@ A simple hospital simulation built with pygame.
 
 - press 'a' to admit a patient
 - press 'd' to discharge a patient
+- press 'p' to pause or resume
+- press '1', '2' or '4' to change the simulation speed
 
 ## Requirements
 
@@ -23,7 +25,26 @@ uv sync
 
 ```bash
 uv run python main.py
+# or, equivalently:
+uv run python -m sim_hospital
 ```
+
+`main.py` is a thin shim over the package entry point. The view runs a
+fixed-step loop: pygame owns real time, the domain only receives whole
+simulated ticks, so pausing and speed changes never desync the simulation.
+
+### Headless run
+
+Advance the simulation without opening a window and print a deterministic
+report (no pygame loaded):
+
+```bash
+uv run python -m sim_hospital --headless --ticks 480 --seed 1 --admit 3
+```
+
+`--ticks` is the number of simulated minutes (1 tick = 1 minute), `--seed`
+fixes the random stream, and `--admit` pre-admits that many patients. The
+report prints one `key: value` line per field.
 
 Use `uv run`: it executes the game with the project virtualenv. A bare
 `python main.py` may pick up a different system interpreter (uv does not
